@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figure 标注工具</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Figure 标注工具</h1>
+    <p>四维度评分 + 理由 + 文字证据（基于当前标注策略）</p>
+  </header>
+
+  <main class="container">
+    <section class="panel controls">
+      <div class="row">
+        <label for="annotatorInput">标注者 ID</label>
+        <input id="annotatorInput" type="text" placeholder="例如 annotator_A">
+      </div>
+      <div class="row">
+        <label for="figuresFile">加载 figures.jsonl</label>
+        <input id="figuresFile" type="file" accept=".jsonl,.txt,application/json">
+      </div>
+      <div class="row">
+        <label for="importFile">导入已有标注(JSONL，可选)</label>
+        <input id="importFile" type="file" accept=".jsonl,.txt,application/json">
+      </div>
+      <div class="row buttons">
+        <button id="prevBtn" type="button">上一张</button>
+        <button id="nextBtn" type="button">下一张</button>
+        <button id="saveBtn" type="button">保存当前</button>
+        <button id="exportBtn" type="button">导出标注 JSONL</button>
+      </div>
+      <div class="row status" id="statusText">未加载数据</div>
+    </section>
+
+    <section class="panel context">
+      <h2>样本信息</h2>
+      <div id="sampleMeta" class="meta"></div>
+      <div class="figure-wrap">
+        <img id="figureImage" alt="figure image">
+      </div>
+      <h3>Caption</h3>
+      <p id="captionText" class="block-text"></p>
+      <h3>Citing Paragraphs</h3>
+      <div id="paragraphsText" class="block-text"></div>
+      <h3>Nearby Context</h3>
+      <div id="nearbyText" class="block-text"></div>
+    </section>
+
+    <section class="panel annotation">
+      <h2>标注区</h2>
+      <div id="scoreSection"></div>
+
+      <h3>文字证据（至少 1 条）</h3>
+      <div id="evidenceList"></div>
+      <div class="row buttons">
+        <button id="addEvidenceBtn" type="button">新增证据</button>
+      </div>
+
+      <p class="tip">提示：当 `citing_paragraphs` 为空时，建议按指南将 alignment 设为 1，并在理由中说明。</p>
+    </section>
+  </main>
+
+  <template id="dimensionTemplate">
+    <div class="dimension-card">
+      <h3 class="dimension-title"></h3>
+      <div class="score-group"></div>
+      <label class="rationale-label">理由（1-2 句）</label>
+      <textarea class="rationale-input" rows="3" placeholder="请写具体理由"></textarea>
+    </div>
+  </template>
+
+  <template id="evidenceTemplate">
+    <div class="evidence-item">
+      <select class="evidence-source">
+        <option value="caption">caption</option>
+        <option value="paragraph">paragraph</option>
+      </select>
+      <textarea class="evidence-text" rows="2" placeholder="填写证据原文片段"></textarea>
+      <button class="remove-evidence-btn" type="button">删除</button>
+    </div>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
